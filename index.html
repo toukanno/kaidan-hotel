@@ -1,1 +1,105 @@
-<\!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>怪談ホテル経営ゲーム</title><style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Noto Sans JP',sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem}h1{font-size:2.5rem;margin-bottom:.5rem}.sub{color:#94a3b8;margin-bottom:2rem}.badge{display:inline-block;padding:.4rem 1rem;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.3);border-radius:999px;color:#38bdf8;font-size:.85rem;margin-bottom:1.5rem}.desc{max-width:400px;color:#94a3b8;line-height:1.8}.wip{margin-top:2rem;padding:1rem 2rem;background:rgba(255,255,255,.05);border-radius:8px;font-size:.85rem;color:#64748b}</style></head><body><div style="font-size:4rem;margin-bottom:1rem">🚧</div><h1>🏨 怪談ホテル 怪談ホテル経営ゲーム</h1><p class="sub">kaidan-hotel</p><div class="badge">開発中</div><p class="desc">このアプリは現在開発中です。もうすぐ遊べるようになります！</p><div class="wip">🛠 Under Construction — Coming Soon</div></body></html>
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>怪談ホテル</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;background:#0a0a0f;min-height:100vh;color:#c4b5a0}
+header{background:rgba(10,10,15,.9);backdrop-filter:blur(12px);padding:1rem;text-align:center;position:sticky;top:0;z-index:10;border-bottom:1px solid rgba(139,92,22,.3)}
+header h1{font-size:1.5rem;color:#c4a44a;text-shadow:0 0 20px rgba(196,164,74,.3)}
+.stats-bar{display:flex;justify-content:center;gap:1rem;margin-top:.4rem;font-size:.78rem;color:#8b7355}
+.container{max-width:640px;margin:0 auto;padding:1rem}
+.card{background:rgba(20,18,25,.85);border-radius:14px;padding:1.1rem;margin-bottom:.8rem;border:1px solid rgba(139,92,22,.2);box-shadow:0 4px 30px rgba(0,0,0,.4)}
+.card h2{color:#c4a44a;font-size:1rem;margin-bottom:.7rem}
+.room-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:.6rem}
+.room{background:rgba(30,25,35,.8);border-radius:12px;padding:.8rem;border:1px solid rgba(139,92,22,.15);cursor:pointer;transition:all .3s;position:relative;overflow:hidden}
+.room:hover{border-color:#c4a44a;box-shadow:0 0 15px rgba(196,164,74,.15)}
+.room.haunted{animation:flicker 3s infinite}
+@keyframes flicker{0%,95%,100%{opacity:1}96%{opacity:.4}97%{opacity:1}98%{opacity:.6}}
+.room-num{font-size:.7rem;color:#8b7355;margin-bottom:.2rem}
+.room-icon{font-size:1.8rem;text-align:center;margin:.3rem 0}
+.room-status{font-size:.72rem;text-align:center;padding:.2rem;border-radius:6px;margin-top:.3rem}
+.status-empty{color:#4a5568;background:rgba(74,85,104,.1)}
+.status-occupied{color:#48bb78;background:rgba(72,187,120,.1)}
+.status-haunted{color:#e53e3e;background:rgba(229,62,62,.15)}
+.btn{display:inline-flex;align-items:center;gap:.3rem;padding:.5rem 1rem;background:linear-gradient(135deg,#8b6914,#c4a44a);color:#0a0a0f;border:none;border-radius:10px;font-size:.82rem;cursor:pointer;transition:all .2s;font-family:inherit;font-weight:600}
+.btn:hover{box-shadow:0 0 20px rgba(196,164,74,.3);transform:scale(1.03)}
+.btn-sm{padding:.3rem .6rem;font-size:.75rem}
+.btn-red{background:linear-gradient(135deg,#991b1b,#dc2626);color:#fff}
+.btn-green{background:linear-gradient(135deg,#065f46,#10b981);color:#fff}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;z-index:100;animation:fadeIn .2s}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal{background:#14121a;border:1px solid rgba(139,92,22,.3);border-radius:16px;padding:1.3rem;max-width:360px;width:90%;box-shadow:0 10px 50px rgba(0,0,0,.6)}
+.modal h3{color:#c4a44a;margin-bottom:.6rem;font-size:1.05rem}
+.modal p{font-size:.82rem;line-height:1.6;color:#a89880;margin-bottom:.5rem}
+.ghost-story{font-style:italic;color:#e53e3e;font-size:.8rem;padding:.5rem;background:rgba(229,62,62,.05);border-radius:8px;border-left:3px solid #e53e3e;margin:.5rem 0;line-height:1.5}
+.event-popup{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);background:rgba(20,18,25,.95);border:1px solid #c4a44a;padding:.8rem 1.2rem;border-radius:12px;z-index:50;font-size:.82rem;color:#c4a44a;animation:slideUp .3s ease;max-width:90%}
+@keyframes slideUp{from{transform:translateX(-50%) translateY(20px);opacity:0}to{transform:translateX(-50%) translateY(0);opacity:1}}
+.log{max-height:200px;overflow-y:auto;font-size:.75rem;color:#8b7355;padding:.5rem;line-height:1.7}
+.hidden{display:none}
+@media(max-width:480px){.room-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header>
+<h1>🏨 怪談ホテル</h1>
+<div class="stats-bar">
+<span id="moneyDisp">💰 5000円</span>
+<span id="guestDisp">👥 客: 0</span>
+<span id="nightDisp">🌙 第1夜</span>
+<span id="braveDisp">💀 恐怖度: 0</span>
+</div>
+</header>
+<div class="container">
+<div style="display:flex;gap:.4rem;margin-bottom:.8rem;flex-wrap:wrap">
+<button class="btn" onclick="advanceNight()">🌙 次の夜へ</button>
+<button class="btn btn-green" onclick="addGuest()">👤 客を招く(無料)</button>
+<button class="btn btn-red" onclick="exorcise()">🔮 除霊する(2000円)</button>
+</div>
+<div class="card"><h2>🚪 客室</h2><div class="room-grid" id="roomGrid"></div></div>
+<div class="card"><h2>📜 怪奇録</h2><div class="log" id="logEl"></div></div>
+</div>
+<div id="modalContainer"></div>
+<div id="eventPopup"></div>
+<script>
+const ghostStories=[
+{name:'座敷わらし',story:'夜中に子供の笑い声が響く。振り返ると、誰もいない部屋に小さな手形が残されていた...',fear:2},
+{name:'四谷怪談のお岩',story:'鏡を覗くと、自分の顔が爛れていく。悲鳴を上げた瞬間、鏡の中から白い手が伸びてきた...',fear:4},
+{name:'口裂け女',story:'「私...きれい？」廊下の闇から聞こえる声。逃げようとしたが、もう背後に立っていた...',fear:3},
+{name:'のっぺらぼう',story:'フロントの従業員に道を尋ねた。振り返った顔には、目も鼻も口もなかった...',fear:3},
+{name:'雪女',story:'真夏なのに部屋が凍りつく。ベッドの上に白い着物の女が座り、こちらを見つめていた...',fear:4},
+{name:'河童',story:'バスタブの水面に何かが映る。手を伸ばした瞬間、水の中から引きずり込まれそうになった...',fear:2},
+{name:'ろくろ首',story:'天井に張り付いた首が、ゆっくりとこちらに近づいてくる...',fear:5},
+{name:'化け猫',story:'廊下を歩く猫。だがその影は、人間の形をしていた...',fear:2}
+];
+let state=JSON.parse(localStorage.getItem('kaidanHotel')||'null')||{money:5000,night:1,fear:0,rooms:Array.from({length:8},(_,i)=>({id:i,num:`${Math.floor(i/4)+1}0${(i%4)+1}`,status:'empty',guest:null,ghost:null})),logs:[]};
+function save(){localStorage.setItem('kaidanHotel',JSON.stringify(state))}
+function log(msg){state.logs.unshift({msg,night:state.night});if(state.logs.length>40)state.logs.pop();save();renderLog()}
+function updateUI(){document.getElementById('moneyDisp').textContent=`💰 ${state.money.toLocaleString()}円`;const guests=state.rooms.filter(r=>r.status==='occupied').length;document.getElementById('guestDisp').textContent=`👥 客: ${guests}`;document.getElementById('nightDisp').textContent=`🌙 第${state.night}夜`;document.getElementById('braveDisp').textContent=`💀 恐怖度: ${state.fear}`}
+function renderRooms(){const el=document.getElementById('roomGrid');el.innerHTML=state.rooms.map(r=>{const icon=r.status==='haunted'?'👻':r.status==='occupied'?'🛏️':'🚪';const cls=r.status==='haunted'?'haunted':'';return`<div class="room ${cls}" onclick="openRoom(${r.id})"><div class="room-num">Room ${r.num}</div><div class="room-icon">${icon}</div><div class="room-status status-${r.status}">${r.status==='empty'?'空室':r.status==='occupied'?`${r.guest}宿泊中`:'👻 出没中'}</div></div>`}).join('')}
+function renderLog(){document.getElementById('logEl').innerHTML=state.logs.map(l=>`<div style="padding:.15rem 0;border-bottom:1px solid rgba(139,92,22,.1)">【第${l.night}夜】${l.msg}</div>`).join('')||'<div style="text-align:center;opacity:.5">まだ記録はありません</div>'}
+function openRoom(id){const r=state.rooms[id];let body='';if(r.status==='empty')body=`<p>この部屋は空室です。</p>`;else if(r.status==='occupied')body=`<p>👤 <strong>${r.guest}</strong> が宿泊中</p><p>宿泊料: 1000円/夜</p>`;else body=`<p class="ghost-story">👻 <strong>${r.ghost.name}</strong><br>${r.ghost.story}</p><p>恐怖レベル: ${'💀'.repeat(r.ghost.fear)}</p>`;
+document.getElementById('modalContainer').innerHTML=`<div class="modal-overlay" onclick="if(event.target===this)closeModal()"><div class="modal"><h3>🚪 Room ${r.num}</h3>${body}<div style="display:flex;gap:.3rem;margin-top:.8rem;flex-wrap:wrap">${r.status==='occupied'?`<button class="btn btn-sm btn-red" onclick="evictGuest(${id})">退去させる</button>`:''}<button class="btn btn-sm" onclick="closeModal()">閉じる</button></div></div></div>`}
+function closeModal(){document.getElementById('modalContainer').innerHTML=''}
+const guestNames=['田中さん','山田さん','佐藤さん','鈴木さん','高橋さん','伊藤さん','渡辺さん','中村さん','小林さん','加藤さん','吉田さん','山本さん','松本さん','井上さん','木村さん'];
+function addGuest(){const empty=state.rooms.filter(r=>r.status==='empty');if(!empty.length){alert('空室がありません');return}
+const room=empty[Math.floor(Math.random()*empty.length)];const name=guestNames[Math.floor(Math.random()*guestNames.length)];room.status='occupied';room.guest=name;log(`${name}が${room.num}号室にチェックイン`);updateUI();renderRooms()}
+function evictGuest(id){const r=state.rooms[id];log(`${r.guest}が${r.num}号室から退去`);r.status='empty';r.guest=null;closeModal();save();updateUI();renderRooms()}
+function exorcise(){const haunted=state.rooms.filter(r=>r.status==='haunted');if(!haunted.length){alert('幽霊がいる部屋はありません');return}if(state.money<2000){alert('資金が足りません');return}
+state.money-=2000;const room=haunted[Math.floor(Math.random()*haunted.length)];const ghost=room.ghost;room.status='empty';room.ghost=null;state.fear=Math.max(0,state.fear-ghost.fear);log(`${room.num}号室の${ghost.name}を除霊した！`);showEvent(`🔮 ${room.num}号室の${ghost.name}を除霊しました！`);updateUI();renderRooms()}
+function advanceNight(){state.night++;let income=0;state.rooms.forEach(r=>{if(r.status==='occupied')income+=1000});state.money+=income;log(`宿泊収入: ${income.toLocaleString()}円`);
+// Random ghost event
+if(Math.random()<0.4){const targets=state.rooms.filter(r=>r.status!=='haunted');if(targets.length){const room=targets[Math.floor(Math.random()*targets.length)];const ghost=ghostStories[Math.floor(Math.random()*ghostStories.length)];if(room.status==='occupied'){log(`😱 ${room.guest}が${room.num}号室で${ghost.name}に遭遇！逃げ出した！`);showEvent(`😱 ${room.num}号室に${ghost.name}が出現！${room.guest}は逃げ出した！`)}
+room.status='haunted';room.guest=null;room.ghost={...ghost};state.fear+=ghost.fear}}
+// Random guest departure
+state.rooms.forEach(r=>{if(r.status==='occupied'&&Math.random()<0.2){log(`${r.guest}がチェックアウト`);r.status='empty';r.guest=null}});
+// Brave guest arrives
+if(Math.random()<0.3){const empty=state.rooms.filter(r=>r.status==='empty');if(empty.length){const room=empty[Math.floor(Math.random()*empty.length)];const name=guestNames[Math.floor(Math.random()*guestNames.length)];room.status='occupied';room.guest=name;log(`勇敢な${name}が${room.num}号室にチェックイン`)}}
+save();updateUI();renderRooms()}
+function showEvent(msg){const el=document.getElementById('eventPopup');el.innerHTML=`<div class="event-popup">${msg}</div>`;setTimeout(()=>el.innerHTML='',3500)}
+updateUI();renderRooms();renderLog()
+</script>
+</body>
+</html>
